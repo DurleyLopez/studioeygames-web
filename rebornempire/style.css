@@ -141,6 +141,16 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
 }
 .note.warn { border-left-color: var(--red); }
 
+/* Tablas de los textos legales (en el celular se deslizan de lado dentro de su caja). */
+.table-wrap { overflow-x: auto; margin: 12px 0 16px; -webkit-overflow-scrolling: touch; }
+.sheet table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; line-height: 1.45; }
+.sheet th, .sheet td { border: 1px solid var(--parchment-dark); padding: 7px 10px; text-align: left; vertical-align: top; }
+.sheet th { background: rgba(107, 68, 40, 0.14); color: var(--wood); }
+.sheet tr:nth-child(even) td { background: rgba(255, 255, 255, 0.28); }
+.toc { columns: 2 240px; column-gap: 28px; padding-left: 1.3em; margin: 8px 0 4px; }
+.toc li { margin: 2px 0; break-inside: avoid; }
+.soon { display: inline-block; font-size: 13px; padding: 0 7px; border-radius: 6px; background: var(--gold); color: var(--wood-dark); font-weight: 600; vertical-align: 1px; }
+
 /* --- Inicio --- */
 .lead { font-size: 19px; }
 .features {
