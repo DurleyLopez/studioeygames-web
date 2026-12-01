@@ -1,0 +1,231 @@
+/* Reborn Empire — página web (GitHub Pages). Colores de madera y pergamino, como el juego. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --wood-dark: #2a1a10;
+  --wood: #4a2e1b;
+  --wood-light: #6b4428;
+  --parchment: #f3e3c3;
+  --parchment-dark: #e2cb9d;
+  --ink: #3b2412;
+  --ink-soft: #6a4a2c;
+  --gold: #f1c24f;
+  --gold-dark: #b9862a;
+  --red: #9d2b18;
+  --green: #2f6b2a;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--wood-dark); }
+
+body {
+  margin: 0;
+  background: var(--wood-dark) radial-gradient(ellipse at top, #3d2616 0%, var(--wood-dark) 70%);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand, .nav a, .button, .lang button {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: normal;
+  letter-spacing: 0.01em;
+}
+
+a { color: var(--red); }
+a:hover { color: #c23a22; }
+
+/* Solo se ve el idioma elegido (lang.js pone data-lang en <html>; sin JavaScript, español). */
+html[data-lang="es"] body [lang="en"],
+html[data-lang="en"] body [lang="es"] { display: none !important; }
+
+/* --- Cabecera --- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(#5a3820, var(--wood));
+  border-bottom: 3px solid var(--wood-dark);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.top-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 24px;
+  text-shadow: 0 2px 0 #000;
+}
+.brand img { width: 40px; height: 40px; border-radius: 50%; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 14px; flex: 1; }
+.nav a {
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 17px;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover, .nav a.here { color: var(--gold); border-bottom-color: var(--gold); }
+.lang { display: flex; gap: 4px; }
+.lang button {
+  cursor: pointer;
+  border: 2px solid var(--wood-dark);
+  border-radius: 8px;
+  background: var(--wood-light);
+  color: var(--parchment);
+  font-size: 15px;
+  padding: 3px 10px;
+}
+.lang button.on { background: var(--gold); color: var(--wood-dark); }
+
+/* --- Portada --- */
+.hero-banner {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero-banner img { display: block; width: 100%; height: auto; }
+.hero-banner .tagline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 18px;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(20, 12, 6, 0.85));
+  color: var(--parchment);
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: clamp(18px, 2.6vw, 30px);
+  text-shadow: 0 2px 4px #000;
+}
+
+/* --- Contenido sobre pergamino --- */
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+.sheet {
+  background: var(--parchment) linear-gradient(160deg, #f6e8cb, var(--parchment-dark));
+  border: 3px solid var(--wood);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(120, 80, 30, 0.18);
+  padding: 26px clamp(16px, 4vw, 44px);
+  margin-bottom: 26px;
+}
+.sheet h1 { color: var(--red); font-size: clamp(28px, 4vw, 40px); margin: 0 0 6px; line-height: 1.15; }
+.sheet h2 { color: var(--wood); font-size: 25px; margin: 28px 0 8px; line-height: 1.2; }
+.sheet h3 { color: var(--ink-soft); font-size: 20px; margin: 18px 0 6px; }
+.sheet ul, .sheet ol { padding-left: 1.3em; }
+.sheet li { margin: 4px 0; }
+.updated { color: var(--ink-soft); font-style: italic; margin-top: 0; }
+.note {
+  background: rgba(255, 255, 255, 0.45);
+  border-left: 5px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+.note.warn { border-left-color: var(--red); }
+
+/* --- Inicio --- */
+.lead { font-size: 19px; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.feature {
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid var(--parchment-dark);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.feature h3 { margin: 0 0 4px; color: var(--wood); }
+.feature p { margin: 0; font-size: 16px; }
+.heroes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.heroes img {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid var(--gold-dark);
+  background: var(--wood);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 3px solid var(--wood);
+  display: block;
+}
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--wood);
+  color: var(--gold);
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 19px;
+}
+.button {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: linear-gradient(#7a4d2c, var(--wood));
+  border: 2px solid var(--wood-dark);
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 18px;
+}
+.button:hover { color: var(--gold); }
+.steps li { margin: 8px 0; }
+
+/* --- Pie --- */
+footer {
+  text-align: center;
+  color: var(--parchment-dark);
+  font-size: 15px;
+  padding: 18px 16px 30px;
+}
+footer a { color: var(--gold); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  /* Celular: logo e idioma arriba, el menú en una fila debajo; la cabecera no se queda fija (ocuparía la pantalla). */
+  .top { position: static; }
+  .top-inner { gap: 6px 10px; padding: 8px 12px; }
+  .brand { font-size: 20px; flex: 1; }
+  .brand img { width: 34px; height: 34px; }
+  .nav { order: 3; flex-basis: 100%; justify-content: center; gap: 4px 14px; }
+  .nav a { font-size: 15px; }
+  .hero-banner .tagline { position: static; padding: 10px 16px 14px; background: #20140b; }
+  .heroes img { width: 70px; height: 70px; }
+}

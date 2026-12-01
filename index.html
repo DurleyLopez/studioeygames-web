@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-es="Studio EY Games — Juegos para el celular" data-en="Studio EY Games — Mobile games">Studio EY Games — Juegos para el celular</title>
+  <meta name="description" content="Studio EY Games: estudio independiente de Colombia que hace juegos para el celular. Creadores de Reborn Empire.">
+  <link rel="icon" href="rebornempire/img/favicon.png">
+  <link rel="stylesheet" href="rebornempire/style.css">
+  <script src="rebornempire/lang.js"></script>
+  <style>
+    .studio-title { text-align: center; padding: 46px 16px 10px; }
+    .studio-title h1 {
+      margin: 0;
+      color: var(--gold);
+      font-family: "Lilita One", system-ui, sans-serif;
+      font-weight: normal;
+      font-size: clamp(38px, 7vw, 68px);
+      text-shadow: 0 3px 0 #000, 0 0 24px rgba(241, 194, 79, 0.35);
+      line-height: 1.1;
+    }
+    .studio-title p { margin: 10px 0 0; color: var(--parchment); font-size: 19px; }
+    .game-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .game-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .game-card .info { padding: 22px clamp(16px, 3vw, 30px); }
+    .game-card .info h2 { margin-top: 0; }
+    .game-card:hover h2 { color: var(--red); }
+    @media (max-width: 760px) {
+      .game-card { grid-template-columns: 1fr; }
+      .game-card img { height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./">Studio EY Games</a>
+      <nav class="nav">
+        <a class="here" href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="rebornempire/"><span lang="es">Reborn Empire</span><span lang="en">Reborn Empire</span></a>
+        <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
+    </div>
+  </header>
+
+  <div class="studio-title">
+    <h1>Studio EY Games</h1>
+    <p lang="es">Estudio independiente de Colombia. Hacemos juegos para el celular.</p>
+    <p lang="en">An independent studio from Colombia. We make mobile games.</p>
+  </div>
+
+  <main>
+    <a class="sheet game-card" href="rebornempire/">
+      <img src="rebornempire/img/portada.jpg" alt="Reborn Empire" width="1920" height="814">
+      <div class="info">
+        <h2>Reborn Empire</h2>
+        <p lang="es">
+          Juego de estrategia: construye y defiende tu base, reúne héroes, entrena tropas y levanta un imperio de las ruinas,
+          solo o con tu clan.
+        </p>
+        <p lang="en">
+          A strategy game: build and defend your base, gather heroes, train troops and raise an empire from the ruins, alone
+          or with your clan.
+        </p>
+        <span class="badge"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+      </div>
+    </a>
+
+    <section class="sheet" id="contacto">
+      <h2 style="margin-top:0"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+      <p lang="es">
+        ¿Preguntas, ayuda con un juego o propuestas? Escríbenos a
+        <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>.
+      </p>
+      <p lang="en">
+        Questions, help with a game or proposals? Write to us at
+        <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Studio EY Games · Colombia ·
+    <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>
+  </footer>
+</body>
+</html>

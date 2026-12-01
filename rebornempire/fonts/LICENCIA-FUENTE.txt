@@ -1,0 +1,3 @@
+Lilita One (fonts/LilitaOne-Regular.ttf)
+Copyright (c) Juan Montoreano. Licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
