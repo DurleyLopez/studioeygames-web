@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title data-es="Autorización del acudiente — Reborn Empire" data-en="Guardian's authorization — Reborn Empire">Autorización del acudiente — Reborn Empire</title>
+  <meta name="description" content="Revocar la autorización que el padre, la madre o el representante legal dio a un jugador menor de edad de Reborn Empire.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
+  <style>
+    .step { display: none; }
+    .step.on { display: block; }
+    .who { font-size: 19px; background: rgba(255, 255, 255, 0.35); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+    .who strong { color: var(--wood); }
+    .confirm { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; cursor: pointer; }
+    .confirm input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--red); }
+    button.button { cursor: pointer; }
+    button.button.danger { background: linear-gradient(#b23a22, var(--red)); }
+    button.button:disabled { opacity: 0.45; cursor: default; }
+    button.button:disabled:hover { color: var(--parchment); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html"><img src="img/icono.png" alt="">Reborn Empire</a>
+      <nav class="nav">
+        <a href="index.html"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+        <a href="privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+        <a href="terminos.html"><span lang="es">Términos</span><span lang="en">Terms</span></a>
+        <a href="borrar-cuenta.html"><span lang="es">Borrar cuenta</span><span lang="en">Delete account</span></a>
+        <a href="index.html#soporte"><span lang="es">Soporte</span><span lang="en">Support</span></a>
+      </nav>
+      <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- La página la abre el acudiente con el enlace de su correo (acudiente.html?t=<token>). Pregunta al servidor
+         (guardian_link_info) de qué jugador es y, si confirma, revoca la autorización (guardian_revoke): la cuenta del
+         menor se cierra y se borra. Funciones en server/supabase/054_edad_y_aceptacion.sql. -->
+    <article class="sheet">
+      <h1><span lang="es">Autorización del acudiente</span><span lang="en">Guardian's authorization</span></h1>
+
+      <section class="step on" id="loading">
+        <p><span lang="es">Cargando…</span><span lang="en">Loading…</span></p>
+        <noscript><p>Esta página necesita JavaScript. / This page needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="step" id="invalid">
+        <div class="note warn">
+          <p lang="es">Este enlace no es válido o ya no existe. Puede que la autorización ya se haya revocado o que la cuenta
+            ya se haya borrado.</p>
+          <p lang="en">This link is not valid or no longer exists. The authorization may already have been revoked or the
+            account may already have been deleted.</p>
+        </div>
+        <p lang="es">Si necesitas ayuda, escríbenos a <a href="mailto:privacidad@studioeygames.com">privacidad@studioeygames.com</a>.</p>
+        <p lang="en">If you need help, write to us at <a href="mailto:privacidad@studioeygames.com">privacidad@studioeygames.com</a>.</p>
+      </section>
+
+      <section class="step" id="ask">
+        <p lang="es">En Reborn Empire se indicó que usted es el padre, la madre o el representante legal de este jugador y que
+          autorizó su cuenta:</p>
+        <p lang="en">In Reborn Empire, someone stated that you are the parent or legal guardian of this player and that you
+          authorized their account:</p>
+        <div class="who">
+          <span lang="es">Jugador:</span><span lang="en">Player:</span> <strong id="nick">—</strong><br>
+          <span lang="es">Código de soporte:</span><span lang="en">Support code:</span> <strong id="code">—</strong>
+        </div>
+        <p lang="es">Con esa autorización usted aceptó los <a href="terminos.html">Términos y Condiciones</a> en su nombre y
+          autorizó el tratamiento de sus datos según la <a href="privacidad.html">Política de Privacidad</a>.</p>
+        <p lang="en">With that authorization you accepted the <a href="terminos.html?lang=en">Terms and Conditions</a> on their
+          behalf and authorized the processing of their data under the <a href="privacidad.html?lang=en">Privacy Policy</a>.</p>
+
+        <h2><span lang="es">Revocar la autorización</span><span lang="en">Revoke the authorization</span></h2>
+        <div class="note warn">
+          <p lang="es">Si la revoca, la cuenta del jugador se <strong>cierra de inmediato y se borra</strong> con su progreso,
+            sus héroes, sus gemas, sus mensajes y lo que haya comprado. <strong>No se puede deshacer.</strong></p>
+          <p lang="en">If you revoke it, the player's account is <strong>closed immediately and deleted</strong> with their
+            progress, heroes, gems, messages and anything they bought. <strong>It cannot be undone.</strong></p>
+        </div>
+        <label class="confirm">
+          <input type="checkbox" id="sure">
+          <span><span lang="es">Entiendo que la cuenta de este jugador se borrará para siempre.</span><span lang="en">I understand
+            that this player's account will be deleted forever.</span></span>
+        </label>
+        <button class="button danger" id="revoke" type="button" disabled>
+          <span lang="es">Revocar y borrar la cuenta</span><span lang="en">Revoke and delete the account</span>
+        </button>
+        <p id="fail" class="step" style="color: var(--red);">
+          <span lang="es">No se pudo completar. Revisa tu conexión e inténtalo de nuevo.</span><span lang="en">It could not be
+            completed. Check your connection and try again.</span>
+        </p>
+        <p lang="es" style="margin-top: 22px;">Si no desea revocarla, no tiene que hacer nada. Para cualquier pregunta, escríbanos a
+          <a href="mailto:privacidad@studioeygames.com">privacidad@studioeygames.com</a>.</p>
+        <p lang="en" style="margin-top: 22px;">If you do not want to revoke it, you do not need to do anything. For any question,
+          write to us at <a href="mailto:privacidad@studioeygames.com">privacidad@studioeygames.com</a>.</p>
+      </section>
+
+      <section class="step" id="done">
+        <div class="note">
+          <p lang="es">Listo: revocó la autorización. La cuenta del jugador se cerró y sus datos se borraron. Solo guardamos,
+            sin datos de la cuenta, la fecha y el motivo del cierre, para poder demostrar que cumplimos la ley.</p>
+          <p lang="en">Done: you revoked the authorization. The player's account was closed and its data deleted. We only
+            keep, without account data, the date and reason for the closure, so we can prove we complied with the law.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 <a href="../">Studio EY Games</a> · Colombia ·
+    <a href="mailto:privacidad@studioeygames.com">privacidad@studioeygames.com</a>
+  </footer>
+
+  <script>
+  (function () {
+    // Servidor del juego y su clave PÚBLICA (la misma que lleva el juego, OnlineConfig): sin el token del correo no se
+    // puede ver ni revocar nada.
+    var SERVER = "https://wwniiixxqjhtkrppoezl.supabase.co";
+    var KEY = "sb_publishable_RYWcK2SCfbFrhVKin5Q7NA_1iHi2tjx";
+    var match = /[?&]t=([0-9a-f]{64})\b/.exec(location.search);
+    var token = match ? match[1] : "";
+
+    function show(id) {
+      var steps = document.querySelectorAll("section.step");
+      for (var i = 0; i < steps.length; i++) steps[i].classList.toggle("on", steps[i].id === id);
+    }
+
+    function call(fn) {
+      return fetch(SERVER + "/rest/v1/rpc/" + fn, {
+        method: "POST",
+        headers: { "apikey": KEY, "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ p_token: token })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!token) { show("invalid"); return; }
+      var sure = document.getElementById("sure");
+      var revoke = document.getElementById("revoke");
+      var fail = document.getElementById("fail");
+      sure.addEventListener("change", function () { revoke.disabled = !sure.checked; });
+      revoke.addEventListener("click", function () {
+        if (!sure.checked) return;
+        revoke.disabled = true;
+        fail.classList.remove("on");
+        call("guardian_revoke").then(function (res) {
+          show(res && res.ok ? "done" : "invalid");
+        }).catch(function () {
+          fail.classList.add("on");
+          revoke.disabled = !sure.checked;
+        });
+      });
+      call("guardian_link_info").then(function (res) {
+        if (!res || !res.ok) { show("invalid"); return; }
+        document.getElementById("nick").textContent = res.nickname || "—";
+        document.getElementById("code").textContent = res.support_code || "—";
+        show("ask");
+      }).catch(function () { show("invalid"); });
+    });
+  })();
+  </script>
+</body>
+</html>
