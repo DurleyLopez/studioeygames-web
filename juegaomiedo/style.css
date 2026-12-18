@@ -103,7 +103,7 @@ img { max-width: 100%; }
   border: var(--borde);
   border-radius: 32px;
   box-shadow: 0 8px 0 var(--tinta);
-  background: #ffe9b8 url("img/fondo.jpg") center 30% / cover;
+  background: #ffe9b8 url("img/fondo.webp") center 30% / cover;
   text-align: center;
   padding: clamp(28px, 6vw, 60px) 16px clamp(30px, 6vw, 56px);
 }
