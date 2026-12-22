@@ -3,97 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-es="Studio EY Games — Juegos para el celular" data-en="Studio EY Games — Mobile games">Studio EY Games — Juegos para el celular</title>
-  <meta name="description" content="Studio EY Games: estudio independiente de Colombia que hace juegos para el celular. Creadores de Reborn Empire y Juega o Miedo.">
-  <link rel="icon" href="rebornempire/img/favicon.png">
-  <link rel="stylesheet" href="rebornempire/style.css">
+  <title data-es="Studio EY Games — Videojuegos móviles" data-en="Studio EY Games — Mobile video games">Studio EY Games — Videojuegos móviles</title>
+  <meta name="description" content="Studio EY Games: un estudio nuevo creando videojuegos móviles. Creadores de Reborn Empire y Juega o Miedo.">
+  <meta name="theme-color" content="#08080d">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icono_estudio.png">
   <script src="rebornempire/lang.js"></script>
+  <!-- Página del estudio: diseño oscuro con los colores del logo (azul, amarillo y coral), sin animaciones.
+       Las páginas de cada juego (rebornempire/, juegaomiedo/) conservan su propio diseño. -->
   <style>
-    .studio-title { text-align: center; padding: 46px 16px 10px; }
-    .studio-title h1 {
+    @font-face {
+      font-family: "Lilita One";
+      src: url("rebornempire/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+    :root {
+      --bg: #08080d;
+      --card: #13131d;
+      --line: #262636;
+      --text: #f2f2f7;
+      --soft: #a9a9bd;
+      --blue: #3fc4f2;
+      --yellow: #f8c630;
+      --coral: #ff6268;
+    }
+    html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"] { display: none; }
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      color: var(--gold);
-      font-family: "Lilita One", system-ui, sans-serif;
-      font-weight: normal;
-      font-size: clamp(38px, 7vw, 68px);
-      text-shadow: 0 3px 0 #000, 0 0 24px rgba(241, 194, 79, 0.35);
-      line-height: 1.1;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
     }
-    .studio-title p { margin: 10px 0 0; color: var(--parchment); font-size: 19px; }
-    .game-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-      text-decoration: none;
-      color: var(--ink);
+    a { color: var(--blue); }
+    h1, h2, h3 { font-family: "Lilita One", system-ui, sans-serif; font-weight: normal; letter-spacing: 0.3px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Barra de arriba */
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+      font-family: "Lilita One", system-ui, sans-serif; font-size: 22px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand .ey { color: var(--yellow); }
+    .brand .g { color: var(--coral); }
+    .brand .s { color: var(--blue); }
+    .nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+    .nav a { color: var(--soft); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+    .nav a:hover { color: var(--text); background: var(--card); }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .lang button { background: none; border: 0; color: var(--soft); padding: 6px 12px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+    .lang button.on { background: var(--text); color: var(--bg); }
+
+    /* Logo grande */
+    .hero { text-align: center; padding: 34px 0 10px; }
+    /* El logo tiene fondo negro: "lighten" lo funde con el fondo de la página. */
+    .hero img { width: min(520px, 88vw); height: auto; display: block; margin: 0 auto; mix-blend-mode: lighten; }
+    .hero p { margin: 8px auto 0; max-width: 620px; color: var(--soft); font-size: 19px; }
+
+    /* Juegos */
+    .section-title { text-align: center; font-size: clamp(30px, 5vw, 42px); margin: 48px 0 6px; }
+    .section-title + .sub { text-align: center; color: var(--soft); margin: 0 0 26px; }
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .game {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      text-decoration: none; color: var(--text);
     }
-    .game-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .game-card .info { padding: 22px clamp(16px, 3vw, 30px); }
-    .game-card .info h2 { margin-top: 0; }
-    .game-card:hover h2 { color: var(--red); }
+    .game:hover { border-color: var(--accent); }
+    .game img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+    .game .info { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+    .game h3 { margin: 0; font-size: 30px; color: var(--accent); }
+    .game .genre { margin: 2px 0 10px; color: var(--soft); font-weight: 600; font-size: 15px; }
+    .game p { margin: 0 0 18px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .tag { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--soft); }
+    .tag.adult { border-color: var(--coral); color: var(--coral); font-weight: 700; }
+    .go {
+      margin-top: 18px; align-self: flex-start;
+      background: var(--accent); color: #111; font-weight: 800; border-radius: 999px; padding: 10px 20px; font-size: 16px;
+    }
+    .game.reborn { --accent: var(--yellow); }
+    .game.juega { --accent: var(--coral); }
+
+    /* Contacto */
+    .contact {
+      margin: 48px 0 0; padding: 28px; text-align: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    }
+    .contact h2 { margin: 0 0 6px; font-size: 32px; color: var(--blue); }
+    .contact p { margin: 0; color: var(--soft); }
+    .contact a { font-weight: 700; }
+
+    footer { text-align: center; color: var(--soft); font-size: 14px; padding: 34px 20px 40px; }
+    footer a { color: var(--soft); }
+
     @media (max-width: 760px) {
-      .game-card { grid-template-columns: 1fr; }
-      .game-card img { height: auto; }
+      .games { grid-template-columns: 1fr; }
+      .nav { margin-left: -8px; order: 3; width: calc(100% + 8px); gap: 0; padding-bottom: 6px; }
+      .nav a { padding: 4px 8px; font-size: 14px; }
+      .nav a.pc { display: none; }
+      .lang { margin-left: auto; }
     }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="top-inner">
-      <a class="brand" href="./">Studio EY Games</a>
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="img/favicon.png" alt="" width="38" height="38">
+        <span><span class="s">Studio</span><span class="ey">Ey</span><span class="g">Games</span></span>
+      </a>
       <nav class="nav">
-        <a class="here" href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a>
-        <a href="rebornempire/"><span lang="es">Reborn Empire</span><span lang="en">Reborn Empire</span></a>
-        <a href="juegaomiedo/"><span lang="es">Juega o Miedo</span><span lang="en">Juega o Miedo</span></a>
+        <a class="pc" href="#juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
+        <a href="rebornempire/">Reborn Empire</a>
+        <a href="juegaomiedo/">Juega o Miedo</a>
         <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
     </div>
   </header>
 
-  <div class="studio-title">
-    <h1>Studio EY Games</h1>
-    <p lang="es">Estudio independiente de Colombia. Hacemos juegos para el celular.</p>
-    <p lang="en">An independent studio from Colombia. We make mobile games.</p>
-  </div>
+  <main class="wrap">
+    <section class="hero">
+      <h1 style="position:absolute;left:-9999px">Studio EY Games</h1>
+      <img src="img/logo_estudio.webp" alt="StudioEyGames" width="760" height="624">
+      <p lang="es">Un estudio nuevo creando videojuegos móviles.</p>
+      <p lang="en">A new studio creating mobile video games.</p>
+    </section>
 
-  <main>
-    <a class="sheet game-card" href="rebornempire/">
-      <img src="rebornempire/img/portada.webp" alt="Reborn Empire" width="1920" height="823">
-      <div class="info">
-        <h2>Reborn Empire</h2>
-        <p lang="es">
-          Juego de estrategia: construye y defiende tu base, reúne héroes, entrena tropas y levanta un imperio de las ruinas,
-          solo o con tu clan.
-        </p>
-        <p lang="en">
-          A strategy game: build and defend your base, gather heroes, train troops and raise an empire from the ruins, alone
-          or with your clan.
-        </p>
-        <span class="badge"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
-      </div>
-    </a>
+    <h2 class="section-title" id="juegos"><span lang="es">Nuestros juegos</span><span lang="en">Our games</span></h2>
+    <p class="sub"><span lang="es">Toca un juego para ver más.</span><span lang="en">Tap a game to see more.</span></p>
 
-    <a class="sheet game-card" href="juegaomiedo/">
-      <img loading="lazy" decoding="async" src="juegaomiedo/img/destacada.webp" alt="Juega o Miedo" width="1024" height="500">
-      <div class="info">
-        <h2>Juega o Miedo</h2>
-        <p lang="es">
-          Juego de fiesta para mayores de 18: 14 juegos en un solo celular, como pico de botella, verdad o reto, yo nunca
-          nunca, el impostor y mímica.
-        </p>
-        <p lang="en">
-          A party game for adults (18+): 14 games on a single phone, like spin the bottle, truth or dare, never have I ever,
-          the impostor and charades. Spanish only for now.
-        </p>
-        <span class="badge"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
-      </div>
-    </a>
+    <div class="games">
+      <a class="game reborn" href="rebornempire/">
+        <img src="rebornempire/img/portada.webp" alt="Reborn Empire" width="1920" height="823">
+        <div class="info">
+          <h3>Reborn Empire</h3>
+          <div class="genre"><span lang="es">Estrategia</span><span lang="en">Strategy</span></div>
+          <p lang="es">
+            Construye y defiende tu base, invoca héroes legendarios, entrena tropas y levanta un imperio de las ruinas,
+            solo o con tu clan.
+          </p>
+          <p lang="en">
+            Build and defend your base, summon legendary heroes, train troops and raise an empire from the ruins, alone
+            or with your clan.
+          </p>
+          <div class="tags">
+            <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+            <span class="tag"><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></span>
+          </div>
+          <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+        </div>
+      </a>
 
-    <section class="sheet" id="contacto">
-      <h2 style="margin-top:0"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+      <a class="game juega" href="juegaomiedo/">
+        <img loading="lazy" decoding="async" src="juegaomiedo/img/destacada.webp" alt="Juega o Miedo" width="1024" height="500">
+        <div class="info">
+          <h3>Juega o Miedo</h3>
+          <div class="genre"><span lang="es">Juego de fiesta</span><span lang="en">Party game</span></div>
+          <p lang="es">
+            14 juegos en un solo celular, como pico de botella, verdad o reto, yo nunca nunca, el impostor y mímica.
+          </p>
+          <p lang="en">
+            14 games on a single phone, like spin the bottle, truth or dare, never have I ever, the impostor and charades.
+            Spanish only for now.
+          </p>
+          <div class="tags">
+            <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+            <span class="tag adult">+18</span>
+          </div>
+          <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+        </div>
+      </a>
+    </div>
+
+    <section class="contact" id="contacto">
+      <h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
       <p lang="es">
         ¿Preguntas, ayuda con un juego o propuestas? Escríbenos a
         <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>.
