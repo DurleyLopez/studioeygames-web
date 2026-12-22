@@ -178,10 +178,21 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  border: 3px solid var(--gold-dark);
+  border: 4px solid var(--gold-dark);
   background: var(--wood);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  display: block;
 }
+/* Héroes con su nombre y el color de su categoría, como en el juego (común verde, raro azul, legendario morado). */
+.heroes figure { margin: 0; width: 136px; text-align: center; }
+.heroes figcaption { margin-top: 6px; font-family: "Lilita One", sans-serif; color: var(--wood); font-size: 17px; line-height: 1.15; }
+.heroes.legendary img { border-color: #8e4fd6; }
+.heroes.rare img { border-color: #3d82d6; }
+.heroes.common img { border-color: #4fa64a; }
+h3.rarity { text-align: center; margin: 18px 0 0; }
+h3.rarity.legendary { color: #7a3fc2; }
+h3.rarity.rare { color: #2f6db8; }
+h3.rarity.common { color: #3c8a38; }
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
