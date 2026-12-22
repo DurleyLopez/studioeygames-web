@@ -53,9 +53,16 @@
     .nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
     .nav a { color: var(--soft); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 15px; }
     .nav a:hover { color: var(--text); background: var(--card); }
-    .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-    .lang button { background: none; border: 0; color: var(--soft); padding: 6px 12px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
-    .lang button.on { background: var(--text); color: var(--bg); }
+    /* Idioma: banderas de España e Inglaterra (Reino Unido); la del idioma elegido va resaltada. */
+    .lang { display: flex; gap: 10px; }
+    .lang button {
+      width: 36px; height: 24px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;
+      font-size: 0; background: center / cover no-repeat; opacity: 0.5;
+    }
+    .lang button[data-set="es"] { background-image: url("img/bandera_es.svg"); }
+    .lang button[data-set="en"] { background-image: url("img/bandera_en.svg"); }
+    .lang button:hover { opacity: 0.85; }
+    .lang button.on { opacity: 1; box-shadow: 0 0 0 2px var(--text); }
 
     /* Logo grande */
     .hero { text-align: center; padding: 34px 0 10px; }

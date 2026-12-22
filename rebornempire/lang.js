@@ -3,6 +3,7 @@
 (function () {
   var LANGS = ["es", "en"];
   var KEY = "reborn-lang";
+  var NAMES = { es: "Español", en: "English" };  // los botones son banderas: el nombre sale al pasar el mouse
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -37,6 +38,9 @@
     apply(document.documentElement.getAttribute("data-lang"));
     var buttons = document.querySelectorAll(".lang button");
     for (var i = 0; i < buttons.length; i++) {
+      var name = NAMES[buttons[i].getAttribute("data-set")];
+      buttons[i].title = name;
+      buttons[i].setAttribute("aria-label", name);
       buttons[i].addEventListener("click", function () {
         var lang = this.getAttribute("data-set");
         remember(lang);

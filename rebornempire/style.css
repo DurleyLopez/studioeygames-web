@@ -33,7 +33,7 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, .brand, .nav a, .button, .lang button {
+h1, h2, h3, .brand, .nav a, .button {
   font-family: "Lilita One", system-ui, sans-serif;
   font-weight: normal;
   letter-spacing: 0.01em;
@@ -83,17 +83,16 @@ html[data-lang="en"] body [lang="es"] { display: none !important; }
   border-bottom: 2px solid transparent;
 }
 .nav a:hover, .nav a.here { color: var(--gold); border-bottom-color: var(--gold); }
-.lang { display: flex; gap: 4px; }
+/* Idioma: banderas de España e Inglaterra (Reino Unido); la del idioma elegido va resaltada. */
+.lang { display: flex; gap: 10px; }
 .lang button {
-  cursor: pointer;
-  border: 2px solid var(--wood-dark);
-  border-radius: 8px;
-  background: var(--wood-light);
-  color: var(--parchment);
-  font-size: 15px;
-  padding: 3px 10px;
+  width: 36px; height: 24px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;
+  font-size: 0; background: center / cover no-repeat; opacity: 0.5;
 }
-.lang button.on { background: var(--gold); color: var(--wood-dark); }
+.lang button[data-set="es"] { background-image: url("../img/bandera_es.svg"); }
+.lang button[data-set="en"] { background-image: url("../img/bandera_en.svg"); }
+.lang button:hover { opacity: 0.85; }
+.lang button.on { opacity: 1; box-shadow: 0 0 0 2px var(--gold); }
 
 /* --- Portada --- */
 .hero-banner {
