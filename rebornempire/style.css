@@ -83,7 +83,7 @@ html[data-lang="en"] body [lang="es"] { display: none !important; }
   border-bottom: 2px solid transparent;
 }
 .nav a:hover, .nav a.here { color: var(--gold); border-bottom-color: var(--gold); }
-/* Idioma: banderas de España e Inglaterra (Reino Unido); la del idioma elegido va resaltada. */
+/* Idioma: banderas de España y Estados Unidos; la del idioma elegido va resaltada. */
 .lang { display: flex; gap: 10px; }
 .lang button {
   width: 36px; height: 24px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;

@@ -56,7 +56,7 @@
     /* Cada juego: su ícono y el nombre en dos líneas. */
     .nav a.juego { display: flex; align-items: center; gap: 9px; line-height: 1.15; border-radius: 14px; color: var(--text); white-space: nowrap; }
     .nav a.juego img { width: 40px; height: 40px; border-radius: 10px; }
-    /* Idioma: banderas de España e Inglaterra (Reino Unido); la del idioma elegido va resaltada. */
+    /* Idioma: banderas de España y Estados Unidos; la del idioma elegido va resaltada. */
     .lang { display: flex; gap: 10px; }
     .lang button {
       width: 36px; height: 24px; padding: 0; border: 0; border-radius: 5px; cursor: pointer;
@@ -136,7 +136,7 @@
         <a class="pc" href="#juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
         <a class="juego" href="rebornempire/"><img src="rebornempire/img/icono.webp" alt="" width="40" height="40"><span>Reborn<br>Empire</span></a>
         <a class="juego" href="juegaomiedo/"><img src="juegaomiedo/img/icono.webp" alt="" width="40" height="40"><span>Juega<br>o Miedo</span></a>
-        <a class="juego" href="bloquesyflores/"><img src="bloquesyflores/img/icono.webp" alt="" width="40" height="40"><span>Bloques<br>y Flores</span></a>
+        <a class="juego" href="bloquesyflores/" data-en="bloquesyflores/en/"><img src="bloquesyflores/img/icono.webp" alt="" width="40" height="40"><span>Bloques<br>y Flores</span></a>
         <a class="contacto" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
@@ -196,7 +196,7 @@
         </div>
       </a>
 
-      <a class="game flores" href="bloquesyflores/">
+      <a class="game flores" href="bloquesyflores/" data-en="bloquesyflores/en/">
         <img loading="lazy" decoding="async" src="bloquesyflores/img/destacada.webp" alt="Bloques y Flores" width="1024" height="500">
         <div class="info">
           <h3>Bloques y Flores</h3>
@@ -205,11 +205,11 @@
             Un juego de bloques tranquilo, con letras grandes. Juega sin tiempo o recorre 180 niveles con Doña Ruth.
           </p>
           <p lang="en">
-            A calm block puzzle with large text. Play with no timer or travel through 180 levels with Doña Ruth.
-            Spanish only for now.
+            A calm block puzzle with large text. Play with no timer or travel through 180 levels with Grandma Ruth.
           </p>
           <div class="tags">
             <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+            <span class="tag"><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></span>
           </div>
           <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
         </div>
@@ -233,5 +233,13 @@
     © 2026 Studio EY Games · Colombia ·
     <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>
   </footer>
+  <script>
+    // Con la página en inglés, el juego que tiene página en inglés abre esa.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-en]");
+      if (a && document.documentElement.getAttribute("data-lang") === "en") a.href = a.getAttribute("data-en");
+      else if (a) a.href = "bloquesyflores/";
+    });
+  </script>
 </body>
 </html>
