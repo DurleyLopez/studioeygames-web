@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-es="Studio EY Games — Videojuegos móviles" data-en="Studio EY Games — Mobile video games">Studio EY Games — Videojuegos móviles</title>
-  <meta name="description" content="Studio EY Games: un estudio nuevo creando videojuegos móviles. Creadores de Reborn Empire y Juega o Miedo.">
+  <meta name="description" content="Studio EY Games: un estudio nuevo creando videojuegos móviles. Creadores de Reborn Empire, Juega o Miedo y Bloques y Flores.">
   <meta name="theme-color" content="#08080d">
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/icono_estudio.png">
   <script src="rebornempire/lang.js"></script>
   <!-- Página del estudio: diseño oscuro con los colores del logo (azul, amarillo y coral), sin animaciones.
-       Las páginas de cada juego (rebornempire/, juegaomiedo/) conservan su propio diseño. -->
+       Las páginas de cada juego (rebornempire/, juegaomiedo/, bloquesyflores/) conservan su propio diseño. -->
   <style>
     @font-face {
       font-family: "Lilita One";
@@ -73,7 +73,7 @@
     /* Juegos */
     .section-title { text-align: center; font-size: clamp(30px, 5vw, 42px); margin: 48px 0 6px; }
     .section-title + .sub { text-align: center; color: var(--soft); margin: 0 0 26px; }
-    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; }
     .game {
       display: flex; flex-direction: column;
       background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
@@ -94,6 +94,7 @@
     }
     .game.reborn { --accent: var(--yellow); }
     .game.juega { --accent: var(--coral); }
+    .game.flores { --accent: #7ed957; }
 
     /* Contacto */
     .contact {
@@ -109,8 +110,8 @@
 
     @media (max-width: 760px) {
       .games { grid-template-columns: 1fr; }
-      .nav { margin-left: -8px; order: 3; width: calc(100% + 8px); gap: 0; padding-bottom: 6px; }
-      .nav a { padding: 4px 8px; font-size: 14px; }
+      .nav { margin-left: -6px; order: 3; width: calc(100% + 12px); gap: 0; padding-bottom: 6px; }
+      .nav a { padding: 4px 6px; font-size: 13px; }
       .nav a.pc { display: none; }
       .lang { margin-left: auto; }
     }
@@ -127,6 +128,7 @@
         <a class="pc" href="#juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
         <a href="rebornempire/">Reborn Empire</a>
         <a href="juegaomiedo/">Juega o Miedo</a>
+        <a href="bloquesyflores/">Bloques y Flores</a>
         <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
@@ -181,6 +183,25 @@
           <div class="tags">
             <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
             <span class="tag adult">+18</span>
+          </div>
+          <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+        </div>
+      </a>
+
+      <a class="game flores" href="bloquesyflores/">
+        <img loading="lazy" decoding="async" src="bloquesyflores/img/destacada.webp" alt="Bloques y Flores" width="1024" height="500">
+        <div class="info">
+          <h3>Bloques y Flores</h3>
+          <div class="genre"><span lang="es">Rompecabezas de bloques</span><span lang="en">Block puzzle</span></div>
+          <p lang="es">
+            Un juego de bloques tranquilo, con letras grandes. Juega sin tiempo o recorre 180 niveles con Doña Ruth.
+          </p>
+          <p lang="en">
+            A calm block puzzle with large text. Play with no timer or travel through 180 levels with Doña Ruth.
+            Spanish only for now.
+          </p>
+          <div class="tags">
+            <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
           </div>
           <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
         </div>
