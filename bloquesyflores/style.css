@@ -69,10 +69,11 @@ img { max-width: 100%; }
   gap: 8px;
   color: var(--cafe);
   text-decoration: none;
-  font-size: 23px;
+  font-size: 22px;
+  line-height: 1;
   white-space: nowrap;
 }
-.marca img { width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--madera); }
+.marca img { width: 52px; height: 52px; border-radius: 12px; border: 3px solid var(--madera); }
 .menu { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .menu a {
   color: var(--cafe);
@@ -245,7 +246,9 @@ footer {
 footer a { margin: 0 4px; }
 
 @media (max-width: 760px) {
-  .marca span { display: none; }
+  .marca { gap: 6px; font-size: clamp(15px, 4.6vw, 19px); }
+  .marca img { width: 44px; height: 44px; }
+  .arriba-dentro { gap: 6px; }
   .menu { gap: 0; flex-wrap: nowrap; }
   .menu a { font-size: clamp(16px, 4.6vw, 19px); padding: 8px clamp(5px, 1.9vw, 10px); white-space: nowrap; }
   .boton { font-size: clamp(18px, 5.2vw, 24px); padding: 10px 18px; white-space: nowrap; }
@@ -260,3 +263,6 @@ footer a { margin: 0 4px; }
   .historia img { margin: 0 auto; }
   .lugares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* En el celular, el nombre va completo y este enlace sobra: está más abajo. */
+@media (max-width: 480px) { .menu a.ancho { display: none; } }
