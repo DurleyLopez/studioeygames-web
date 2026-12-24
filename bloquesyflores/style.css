@@ -264,5 +264,9 @@ footer a { margin: 0 4px; }
   .lugares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* En el celular, el nombre va completo y este enlace sobra: está más abajo. */
-@media (max-width: 480px) { .menu a.ancho { display: none; } }
+/* En el celular, el nombre va completo y estos enlaces sobran: están más abajo. */
+@media (max-width: 640px) { .menu a.ancho, .menu a.aqui, .menu a[href="../"]:not(.idioma), .menu a[href="../../"] { display: none; } }
+
+/* El otro idioma */
+.menu a.idioma { background: var(--azul); color: #fff; }
+.menu a.idioma:hover { background: var(--tinta); }
