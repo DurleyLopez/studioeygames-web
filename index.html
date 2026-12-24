@@ -50,9 +50,12 @@
     .brand .ey { color: var(--yellow); }
     .brand .g { color: var(--coral); }
     .brand .s { color: var(--blue); }
-    .nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+    .nav { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
     .nav a { color: var(--soft); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 15px; }
     .nav a:hover { color: var(--text); background: var(--card); }
+    /* Cada juego: su ícono y el nombre en dos líneas. */
+    .nav a.juego { display: flex; align-items: center; gap: 9px; line-height: 1.15; border-radius: 14px; color: var(--text); white-space: nowrap; }
+    .nav a.juego img { width: 40px; height: 40px; border-radius: 10px; }
     /* Idioma: banderas de España e Inglaterra (Reino Unido); la del idioma elegido va resaltada. */
     .lang { display: flex; gap: 10px; }
     .lang button {
@@ -103,7 +106,7 @@
     }
     .contact h2 { margin: 0 0 6px; font-size: 32px; color: var(--blue); }
     .contact p { margin: 0; color: var(--soft); }
-    .contact a { font-weight: 700; }
+    .contact a { font-weight: 700; overflow-wrap: anywhere; }
 
     footer { text-align: center; color: var(--soft); font-size: 14px; padding: 34px 20px 40px; }
     footer a { color: var(--soft); }
@@ -113,8 +116,13 @@
       .nav { margin-left: -6px; order: 3; width: calc(100% + 12px); gap: 0; padding-bottom: 6px; }
       .nav a { padding: 4px 6px; font-size: 13px; }
       .nav a.pc { display: none; }
+      .nav { flex-wrap: nowrap; justify-content: space-between; }
+      .nav a.juego { gap: 6px; padding: 4px; }
+      .nav a.juego img { width: 34px; height: 34px; }
       .lang { margin-left: auto; }
     }
+    /* Aquí no cabe: el contacto está al final de la página. */
+    @media (max-width: 400px) { .nav a.contacto { display: none; } .top .wrap { gap: 10px; } .brand { font-size: 20px; } }
   </style>
 </head>
 <body>
@@ -126,10 +134,10 @@
       </a>
       <nav class="nav">
         <a class="pc" href="#juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
-        <a href="rebornempire/">Reborn Empire</a>
-        <a href="juegaomiedo/">Juega o Miedo</a>
-        <a href="bloquesyflores/">Bloques y Flores</a>
-        <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        <a class="juego" href="rebornempire/"><img src="rebornempire/img/icono.webp" alt="" width="40" height="40"><span>Reborn<br>Empire</span></a>
+        <a class="juego" href="juegaomiedo/"><img src="juegaomiedo/img/icono.webp" alt="" width="40" height="40"><span>Juega<br>o Miedo</span></a>
+        <a class="juego" href="bloquesyflores/"><img src="bloquesyflores/img/icono.webp" alt="" width="40" height="40"><span>Bloques<br>y Flores</span></a>
+        <a class="contacto" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
     </div>
