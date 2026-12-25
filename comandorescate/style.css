@@ -271,3 +271,6 @@ footer a { margin: 0 4px; }
 
 /* En el celular, el nombre del capítulo va debajo del dibujo para no taparlo. */
 @media (max-width: 760px) { .lugar { background: var(--papel); } .lugar h3 { position: static; } }
+
+/* Son cinco: la última tarjeta queda centrada. */
+@media (min-width: 960px) { .soldados .frase:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); } }
