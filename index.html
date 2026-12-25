@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-es="Studio EY Games — Videojuegos móviles" data-en="Studio EY Games — Mobile video games">Studio EY Games — Videojuegos móviles</title>
-  <meta name="description" content="Studio EY Games: un estudio nuevo creando videojuegos móviles. Creadores de Reborn Empire, Juega o Miedo y Bloques y Flores.">
+  <meta name="description" content="Studio EY Games: un estudio nuevo creando videojuegos móviles. Creadores de Reborn Empire, Juega o Miedo, Bloques y Flores y Comando Rescate.">
   <meta name="theme-color" content="#08080d">
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/icono_estudio.png">
   <script src="rebornempire/lang.js"></script>
   <!-- Página del estudio: diseño oscuro con los colores del logo (azul, amarillo y coral), sin animaciones.
-       Las páginas de cada juego (rebornempire/, juegaomiedo/, bloquesyflores/) conservan su propio diseño. -->
+       Las páginas de cada juego (rebornempire/, juegaomiedo/, bloquesyflores/, comandorescate/) conservan su propio diseño. -->
   <style>
     @font-face {
       font-family: "Lilita One";
@@ -76,7 +76,7 @@
     /* Juegos */
     .section-title { text-align: center; font-size: clamp(30px, 5vw, 42px); margin: 48px 0 6px; }
     .section-title + .sub { text-align: center; color: var(--soft); margin: 0 0 26px; }
-    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; }
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .game {
       display: flex; flex-direction: column;
       background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
@@ -98,6 +98,7 @@
     .game.reborn { --accent: var(--yellow); }
     .game.juega { --accent: var(--coral); }
     .game.flores { --accent: #7ed957; }
+    .game.comando { --accent: #ff9a3d; }
 
     /* Contacto */
     .contact {
@@ -121,8 +122,13 @@
       .nav a.juego img { width: 34px; height: 34px; }
       .lang { margin-left: auto; }
     }
-    /* Aquí no cabe: el contacto está al final de la página. */
-    @media (max-width: 400px) { .nav a.contacto { display: none; } .top .wrap { gap: 10px; } .brand { font-size: 20px; } }
+    /* Celular: los cuatro juegos en fila, con el nombre debajo del ícono. El contacto está al final de la página. */
+    @media (max-width: 560px) {
+      .nav a.contacto { display: none; }
+      .nav { justify-content: space-around; }
+      .nav a.juego { flex-direction: column; text-align: center; gap: 4px; font-size: 12.5px; }
+    }
+    @media (max-width: 400px) { .top .wrap { gap: 10px; } .brand { font-size: 20px; } }
   </style>
 </head>
 <body>
@@ -137,6 +143,7 @@
         <a class="juego" href="rebornempire/"><img src="rebornempire/img/icono.webp" alt="" width="40" height="40"><span>Reborn<br>Empire</span></a>
         <a class="juego" href="juegaomiedo/"><img src="juegaomiedo/img/icono.webp" alt="" width="40" height="40"><span>Juega<br>o Miedo</span></a>
         <a class="juego" href="bloquesyflores/" data-en="bloquesyflores/en/"><img src="bloquesyflores/img/icono.webp" alt="" width="40" height="40"><span>Bloques<br>y Flores</span></a>
+        <a class="juego" href="comandorescate/" data-en="comandorescate/en/"><img src="comandorescate/img/icono.webp" alt="" width="40" height="40"><span>Comando<br>Rescate</span></a>
         <a class="contacto" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </nav>
       <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
@@ -214,6 +221,25 @@
           <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
         </div>
       </a>
+
+      <a class="game comando" href="comandorescate/" data-en="comandorescate/en/">
+        <img loading="lazy" decoding="async" src="comandorescate/img/destacada.webp" alt="Comando Rescate" width="1024" height="500">
+        <div class="info">
+          <h3>Comando Rescate</h3>
+          <div class="genre"><span lang="es">Acción y disparos</span><span lang="en">Run and gun action</span></div>
+          <p lang="es">
+            Corre, dispara y rescata a tus vecinos en 60 niveles con 12 jefes, 4 soldados y mucho humor. Sin internet.
+          </p>
+          <p lang="en">
+            Run, gun and rescue your neighbors across 60 levels with 12 bosses, 4 soldiers and lots of humor. Plays offline.
+          </p>
+          <div class="tags">
+            <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+            <span class="tag"><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></span>
+          </div>
+          <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+        </div>
+      </a>
     </div>
 
     <section class="contact" id="contacto">
@@ -238,7 +264,7 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a[data-en]");
       if (a && document.documentElement.getAttribute("data-lang") === "en") a.href = a.getAttribute("data-en");
-      else if (a) a.href = "bloquesyflores/";
+      else if (a) a.href = a.getAttribute("data-en").replace("en/", "");
     });
   </script>
 </body>

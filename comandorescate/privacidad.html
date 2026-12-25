@@ -12,27 +12,23 @@
   <script>if (location.hash === "#en") location.replace("en/privacy.html");</script>
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/icono.png">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #e9e4d3; color: #2b2d22; font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    header { background: #3a4028; border-bottom: 5px solid #c9a43a; }
-    header div { max-width: 820px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 14px; color: #f4efdc; font-weight: 800; font-size: 22px; }
-    header img { width: 52px; height: 52px; border-radius: 12px; }
-    header .idioma { margin-left: auto; color: #f4efdc; font-size: 17px; font-weight: 600; }
-    article { max-width: 820px; margin: 28px auto; padding: 12px 28px 28px; background: #fffdf5; border-radius: 14px; border: 1px solid #cfc7aa; }
-    h1 { font-size: 30px; line-height: 1.2; }
-    h2 { font-size: 21px; margin-top: 32px; color: #4a5230; }
-    a { color: #6b4a00; }
-    .fecha { color: #6a6b5c; }
-    summary { cursor: pointer; text-decoration: underline; }
-    footer { text-align: center; padding: 0 20px 32px; font-size: 16px; }
-    @media (max-width: 600px) { article { margin: 0; border: 0; border-radius: 0; padding: 8px 18px 28px; } }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><div><img src="img/icono.png" alt="">Comando Rescate<a class="idioma" href="en/privacy.html" lang="en">English</a></div></header>
+  <header class="arriba">
+    <div class="arriba-dentro">
+      <a class="marca" href="./" aria-label="Comando Rescate"><img src="img/icono.webp" alt=""><span>Comando Rescate</span></a>
+      <nav class="menu">
+        <a class="ancho" href="./">Inicio</a>
+        <a class="aqui" href="privacidad.html">Privacidad</a>
+        <a href="./#ayuda">Ayuda</a>
+        <a class="idioma" href="en/privacy.html" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <article>
+    <article class="hoja legal">
 <h1>Política de privacidad de Comando Rescate</h1>
 <p class="fecha">Última actualización: 24 de diciembre de 2026</p>
 
@@ -88,6 +84,7 @@
   </main>
   <footer>
     © 2026 <a href="../">Studio EY Games</a> · Colombia ·
+    <a href="./">Comando Rescate</a> ·
     <a href="mailto:studioeygamessupport@gmail.com">studioeygamessupport@gmail.com</a>
   </footer>
 </body>
