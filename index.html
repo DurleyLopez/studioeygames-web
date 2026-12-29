@@ -95,6 +95,15 @@
       margin-top: 18px; align-self: flex-start;
       background: var(--accent); color: #111; font-weight: 800; border-radius: 999px; padding: 10px 20px; font-size: 16px;
     }
+    /* Juego ya publicado: toda la tarjeta abre su página y el botón de descarga lleva a Play Store. */
+    .game { position: relative; }
+    .game .cover { color: inherit; text-decoration: none; }
+    .game .cover::after { content: ""; position: absolute; inset: 0; }
+    .tag.ready { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    a.go { position: relative; z-index: 1; text-decoration: none; }
+    a.go:hover { filter: brightness(1.1); }
+    .go.ghost { background: none; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
     .game.reborn { --accent: var(--yellow); }
     .game.juega { --accent: var(--coral); }
     .game.flores { --accent: #7ed957; }
@@ -162,10 +171,10 @@
     <p class="sub"><span lang="es">Toca un juego para ver más.</span><span lang="en">Tap a game to see more.</span></p>
 
     <div class="games">
-      <a class="game reborn" href="rebornempire/">
+      <div class="game reborn">
         <img src="rebornempire/img/portada.webp" alt="Reborn Empire" width="1920" height="823">
         <div class="info">
-          <h3>Reborn Empire</h3>
+          <h3><a class="cover" href="rebornempire/">Reborn Empire</a></h3>
           <div class="genre"><span lang="es">Estrategia</span><span lang="en">Strategy</span></div>
           <p lang="es">
             Construye y defiende tu base, invoca héroes legendarios, entrena tropas y levanta un imperio de las ruinas,
@@ -176,12 +185,15 @@
             or with your clan.
           </p>
           <div class="tags">
-            <span class="tag"><span lang="es">Próximamente en Google Play</span><span lang="en">Coming soon to Google Play</span></span>
+            <span class="tag ready"><span lang="es">Ya disponible en Google Play</span><span lang="en">Now available on Google Play</span></span>
             <span class="tag"><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></span>
           </div>
-          <span class="go"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+          <div class="actions">
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.rebornempire.game" target="_blank" rel="noopener"><span lang="es">Descargar gratis</span><span lang="en">Download for free</span></a>
+            <span class="go ghost"><span lang="es">Ver el juego →</span><span lang="en">See the game →</span></span>
+          </div>
         </div>
-      </a>
+      </div>
 
       <a class="game juega" href="juegaomiedo/">
         <img loading="lazy" decoding="async" src="juegaomiedo/img/destacada.webp" alt="Juega o Miedo" width="1024" height="500">

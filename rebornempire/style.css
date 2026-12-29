@@ -217,6 +217,31 @@ h3.rarity.common { color: #3c8a38; }
   font-family: "Lilita One", system-ui, sans-serif;
   font-size: 19px;
 }
+/* Botón de descarga (lleva a Play Store). */
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 28px 12px 22px;
+  border-radius: 16px;
+  background: linear-gradient(#ffe08a, var(--gold) 45%, #d99a26);
+  border: 3px solid #fff3c9;
+  box-shadow: 0 5px 0 #7d5412, 0 10px 22px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  text-decoration: none;
+  text-shadow: none;
+  text-align: left;
+  line-height: 1.15;
+  font-family: "Lilita One", system-ui, sans-serif;
+}
+.download svg { width: 36px; height: 36px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.download strong { display: block; font-size: 26px; font-weight: normal; }
+.download small { display: block; font-size: 16px; color: #5a3a14; }
+.download:hover { color: var(--ink); filter: brightness(1.07); }
+.download:active { transform: translateY(3px); box-shadow: 0 2px 0 #7d5412, 0 5px 12px rgba(0, 0, 0, 0.5); }
+.hero-banner .download { margin: 14px auto 8px; }
+.download-row { text-align: center; margin: 26px 0 10px; }
+
 .button {
   display: inline-block;
   padding: 9px 18px;
